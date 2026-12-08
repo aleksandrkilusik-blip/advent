@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адвент удвох</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихо, ніжно, як вечірня молитва при свічках
+   IDEA: адвент-вінок на столі в зимовий вечір, а під ним щоденник для двох
+   PICTURE: великий вінок з чотирма свічками і білою свічкою Христа, полум'я тремтить, падає сніг
+   COLOUR and TYPE: глибока хвоя, тепле золото полум'я, журавлинний акцент; Cormorant Garamond + Lora
+   LAYOUT: вінок угорі, стрічка днів, потім день: вірш, роздум, Льюїс, питання, нотатки */
+:root{color-scheme:dark;--bg:#0c211c;--bg2:#12302a;--card:#163a32;--ink:#f3ead8;--mute:#bfcab8;--gold:#f2c46d;--berry:#c2414f;--line:#2c5248;--violet:#6b4a8e;--rose:#e08aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:radial-gradient(ellipse at 50% 70%,#1d4a3f 0%,var(--bg) 70%);overflow:hidden;padding-bottom:12px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,58px);color:var(--ink)}
+.hero p.sub{color:var(--mute);margin:8px auto 0;max-width:34em;font-size:16px}
+.wreath{display:block;width:min(100%,560px);margin:8px auto 0;aspect-ratio:400/250}
+.fl{opacity:0;transition:opacity 1.2s ease;transform-box:fill-box;transform-origin:50% 100%}
+.on .fl{opacity:1;animation:flick 2.6s ease-in-out infinite}
+.on .glow{opacity:.9}
+.glow{opacity:0;transition:opacity 1.6s ease}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.94,1.06) skewX(2deg)}50%{transform:scale(1.04,.95) skewX(-2deg)}75%{transform:scale(.97,1.04) skewX(1deg)}}
+.wk{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);margin-top:2px;min-height:1.2em}
+</style>
+<header class="band hero">
+  <canvas id="snow"></canvas>
+  <div class="wrap">
+    <h1>Адвент удвох</h1>
+    <p class="sub">Чотири тижні чекання до Святвечора. Щодня вірш, короткий роздум і питання для розмови. Читайте, а потім залишайте одне одному свої думки.</p>
+    <svg class="wreath" viewBox="0 0 400 250" role="img" aria-label="Адвент-вінок зі свічками">
+      <defs>
+        <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#fff6d6"/></linearGradient>
+        <linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-color="#4b2f6a"/><stop offset=".45" stop-color="#7a58a0"/><stop offset="1" stop-color="#3d2558"/></linearGradient>
+        <linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#b8607e"/><stop offset=".45" stop-color="#eca3bd"/><stop offset="1" stop-color="#a24f6c"/></linearGradient>
+        <linearGradient id="cw" x1="0" x2="1"><stop offset="0" stop-color="#d9d2c2"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#c9c1af"/></linearGradient>
+        <g id="leaf"><ellipse rx="15" ry="6" fill="#2f6b4f"/><ellipse rx="13" ry="3" fill="#3f8562" transform="translate(-2 -1)"/></g>
+      </defs>
+      <ellipse cx="200" cy="205" rx="170" ry="34" fill="#000" opacity=".28"/>
+      <g id="greens"></g>
+      <g id="candles"></g>
+    </svg>
+    <div class="wk" id="wkname"></div>
+  </div>
+</header>
+
+<style>
+.strip{background:var(--bg2);border-block:1px solid var(--line);padding:14px max(5vw,16px)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:center;width:62px;min-height:68px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;padding:6px 0}
+.day b{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1}
+.day small{font-size:12px;color:var(--mute)}
+.day i{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%}
+.day.fut{opacity:.55}
+.day.today{border-color:var(--gold)}
+.day.sel{background:var(--gold);color:#22180a;border-color:var(--gold)}
+.day.sel small{color:#4a3a1c}
+.day .n{position:absolute;bottom:4px;font-size:11px;color:var(--gold)}
+.day.sel .n{color:var(--berry)}
+.nav{display:flex;justify-content:space-between;gap:10px;max-width:860px;margin:6px auto 0}
+.nav button{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .tdy{border-color:var(--gold);color:var(--gold)}
+</style>
+<nav class="strip" aria-label="Дні адвенту">
+  <div class="days" id="days"></div>
+  <div class="nav"><button id="prev">← Попередній</button><button class="tdy" id="tdy">Сьогодні</button><button id="next">Наступний →</button></div>
+</nav>
+
+<style>
+.meta{color:var(--mute);font-size:15px}
+.meta .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#title{font-size:clamp(34px,5.5vw,48px);margin:6px 0 20px}
+.verse{margin:0 0 26px;padding:22px 24px;border-radius:16px;background:linear-gradient(160deg,#1c4639,#14352d);border:1px solid var(--line);position:relative}
+.verse p{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.2vw,27px);line-height:1.35;margin:0;font-style:italic}
+.verse cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--gold)}
+.txt p{margin:0 0 14px;max-width:66ch}
+.box{margin:24px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line)}
+.box h3{font-size:21px;color:var(--gold);margin-bottom:6px}
+.box p{margin:0}
+.lewis{background:#10302a;border-left:3px solid var(--gold)}
+.q{background:#2a1c22;border-color:#5a2e3a}
+.q h3{color:var(--rose)}
+.pray{text-align:center;font-style:italic;color:var(--ink);border:none;padding:6px 0}
+.pray::before{content:"✦";display:block;color:var(--gold);font-style:normal;margin-bottom:4px}
+.fut-note{color:var(--gold);font-size:15px;margin:-10px 0 18px}
+</style>
+<main class="band">
+  <article class="wrap" id="dayview" aria-live="polite">
+    <div class="meta" id="meta"></div>
+    <h2 id="title"></h2>
+    <div class="fut-note" id="futnote" hidden>Цей день ще попереду. Можна зазирнути, але краще прочитати його разом у свій час.</div>
+    <blockquote class="verse"><p id="vtext"></p><cite id="vref"></cite></blockquote>
+    <div class="txt" id="txt"></div>
+    <section class="box lewis" id="lewisbox"><h3>Від Льюїса</h3><p id="lewis"></p></section>
+    <section class="box q"><h3>Питання для вас двох</h3><p id="q"></p></section>
+    <p class="box pray" id="pray"></p>
+  </article>
+</main>
+
+<style>
+.notes{background:var(--bg2);border-top:1px solid var(--line)}
+.notes h2{font-size:32px;margin-bottom:4px}
+.notes .hint{color:var(--mute);font-size:15px;margin:0 0 18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.note .who{font-weight:600;color:var(--gold);font-size:15px}
+.note .when{color:var(--mute);font-size:13px;margin-left:8px}
+.note .body{white-space:pre-wrap;margin-top:6px;overflow-wrap:anywhere}
+.note.mine{border-color:#6a5a2e}
+.empty{color:var(--mute);font-style:italic;margin:0 0 16px}
+textarea{width:100%;min-height:120px;font:16px/1.55 Lora,serif;color:var(--ink);background:#0f2823;border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.save{background:var(--berry);color:#fff;border:none;border-radius:999px;padding:10px 22px;min-height:44px;font-size:16px}
+.save:disabled{opacity:.5}
+#status{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px}
+</style>
+<section class="band notes">
+  <div class="wrap">
+    <h2>Ваші думки</h2>
+    <p class="hint">Після читання напишіть кілька речень: що зачепило, що болить, за що вдячні. Коментарі під кожним днем свої. Щоб писати, увійдіть через GitHub.</p>
+    <div id="cm"><p class="empty">Завантажую коментарі…</p></div>
+  </div>
+</section>
+<footer>Вірші за перекладом Івана Огієнка. Думки К. С. Льюїса переказано своїми словами.</footer>
+
+<script>
+{
+const D=[
+{t:"Завжди зима, і ніколи Різдва",r:"Ісаї 9:1",v:"Народ, що в темряві ходить, світло велике побачить, над мешканцями краю смертельної тіні засяє їм світло!",x:"Адвент означає «прихід». Чотири тижні ми не святкуємо, а чекаємо. Сьогодні запалюємо першу свічку, свічку пророків, і чесно кажемо: темрява ще є.\n\nУ кожного з нас є своя темрява: втрати, розчарування, роки, які хотілося б прожити інакше. Цей адвент не про те, щоб удавати, що її немає. Він про те, щоб Різдво знову стало тим, чим воно є: днем, коли Світло прийшло туди, де темно.\n\nІсая писав ці слова людям, над якими висіла війна. Він не обіцяв, що темряви не буде. Він обіцяв, що світло її пробʼє.",l:"У книжці «Лев, Чаклунка та шафа» Нарнія живе під чарами: там завжди зима і ніколи не настає Різдво. Перша ознака, що Аслан повертається, це тане сніг і нарешті приходить Різдво. Для Льюїса Різдво не прикраса до зими, а знак, що її влада закінчується.",q:"Що для кожного з вас зараз «зима»? Чого ви чекаєте від цього адвенту?",p:"Господи, прийди туди, де в нас ще темно."},
+{t:"Нове щоранку",r:"Плач Єремії 3:22-23",v:"Це милість Господня, що ми не загинули, бо не скінчилось Його милосердя, нове воно кожного ранку, велика бо вірність Твоя!",x:"Єремія плакав над зруйнованим містом. Ці слова стоять посеред книги плачу, а не в кінці щасливої історії.\n\nНадія в Біблії не заперечує болю. Вона живе поруч із ним. Кожен ранок це маленький адвент: ще один день, коли Божа вірність не скінчилась. Можна бути втомленим і все одно чекати.",q:"Яка маленька Божа милість була у вас сьогодні або вчора?",p:"Дякую, що Твоя милість не скінчилась, навіть коли скінчились мої сили."},
+{t:"Як вартовий чекає світанку",r:"Псалом 130:5-6",v:"Надіюсь на Господа, надіється душа моя, і я покладаю надію на слово Його. Душа моя Господа жде більш, як сторожа світання, як сторожа світання!",x:"Хто стояв на нічній варті, знає це чекання: темрява, холод, напруга. Вартовий не може прискорити ранок. Але він знає, що ранок прийде, і тому не кидає пост.\n\nПсалмоспівець каже: так моя душа чекає Господа. Чекати Бога не означає сидіти без діла. Це означає залишатися на посту, з надією, навіть коли ніч довга.",q:"Що допомагає вам «не кидати пост», коли чекання затягується?",p:"Навчи нас чекати Тебе, як вартовий чекає світанку."},
+{t:"Потішайте",r:"Ісаї 40:1",v:"Потішайте, потішайте народа Мого, говорить ваш Бог!",x:"Після сорока розділів про суд і війну Бог раптом говорить ніжно: потішайте Мій народ. Бог не тільки витирає сльози, Він ставить на ноги.\n\nЧасто розраду Бог передає через людей поруч. Ви можете бути цим голосом одне для одного. Не порадою і не повчанням, а простою присутністю.",q:"Як інший може найкраще потішити тебе, коли важко? Скажіть це одне одному прямо.",p:"Зроби нас голосом Твоєї розради одне для одного."},
+{t:"Сила для втомлених",r:"Ісаї 40:31",v:"А ті, хто надію складає на Господа, сили відновлять, підіймуть крила, як орли, будуть бігати й не потомляться, будуть ходити й не змучаться!",x:"Цей вірш часто чіпляють на мотиваційні картинки, але написаний він для виснажених. Подивіться на порядок: спершу летіти, потім бігти, а в кінці просто ходити й не змучитись.\n\nІноді найбільше чудо не політ, а сила зробити ще один крок. Після важких років просто ходити й не змучитись це вже дар.",l:"У «Проблемі болю» Льюїс пише, що в наших радощах Бог шепоче, у сумлінні говорить, а в болю кричить. Біль стає Його мегафоном, щоб розбудити глухий світ. Льюїс не каже, що біль добрий. Він каже, що Бог не мовчить навіть там.",q:"Де ти зараз: летиш, біжиш чи просто йдеш? Що тобі зараз потрібно від іншого?",p:"Віднови нашу силу, навіть якщо сьогодні це сила на один крок."},
+{t:"Малий Віфлеєм",r:"Михея 5:1",v:"А ти, Віфлеєме-Ефрато, хоч малий ти у тисячах Юди, із тебе Мені вийде Той, що буде Владикою в Ізраїлі.",x:"Бог міг обрати столицю. Він обрав маленьке містечко, на яке ніхто не зважав. Так Він діє постійно: обирає мале, слабке, поранене.\n\nНаші рани не викреслюють нас із Його історії. Часто саме там Він і починає.",q:"Що у вашому житті здається «замалим» або «зламаним», але може стати місцем, де Бог почне щось нове?",p:"Почни Своє добре там, де ми почуваємось найменшими."},
+{t:"Бог надії",r:"Римлянам 15:13",v:"А Бог надії нехай вас наповнить усякою радістю й миром у вірі, щоб ви збагатились надією, силою Духа Святого!",x:"Кінець першого тижня. Надія тут не почуття, а Особа: Бог надії. Павло молиться, щоб надії було не просто досить, а з надлишком.\n\nЗавтра запалимо другу свічку. А сьогодні озирніться на цей тиждень.",q:"Що з цього тижня найбільше залишилось у серці? Напишіть по одному реченню.",p:"Наповни нас надією, якої вистачить і нам, і людям поруч."},
+{t:"Князь миру",r:"Ісаї 9:5",v:"Бо Дитя народилося нам, Сина дано нам, і влада на раменах Його, і кликнуть імʼя Йому: Чудовний Порадник, Бог сильний, Отець вічности, Князь миру!",x:"Друга свічка, віфлеємська. Ми живемо в країні, де слово «мир» звучить як мрія. Ісая називає Дитя Князем миру не в мирний час, а серед загрози.\n\nБіблійний мир, шалом, це не просто тиша без пострілів. Це цілісність: коли розбите знову складається докупи.",l:"У «Простому християнстві» Льюїс називає наш світ окупованою ворогом територією. А християнство, каже він, це історія про те, як законний Цар висадився тут інкогніто і кличе нас долучитися до спротиву. Різдво це день висадки.",q:"Де вам найбільше бракує миру зараз: усередині, у стосунках, у думках про майбутнє?",p:"Князю миру, склади докупи те, що в нас розбите."},
+{t:"Не так, як дає світ",r:"Івана 14:27",v:"Мир залишаю вам, мир Свій вам даю! Я даю вам не так, як дає світ. Серце ваше нехай не тривожиться, ані не лякається!",x:"Ісус каже це перед арештом. Світ дає мир, коли все під контролем. Ісус дає мир, коли нічого не під контролем.\n\nЦей мир не залежить від новин, від здоровʼя, від того, як минув день. Його не треба заслужити. Його можна прийняти.",q:"Що зазвичай краде твій спокій? Чим можна поділитися з іншим, щоб нести це разом?",p:"Приймаємо Твій мир, навіть коли навколо неспокійно."},
+{t:"Ноги на дорогу миру",r:"Луки 1:78-79",v:"…що ним Схід із висоти нас відвідав, щоб світити всім, хто в темряві й тіні смертельній сидить, щоб спрямувати наші ноги на дорогу миру!",x:"Захарія співає про Того, хто прийде спрямувати наші ноги на дорогу миру. Він не обіцяє, що дорога буде рівною. Він обіцяє, що на ній буде світло.\n\nСвітло з висоти приходить саме до тих, хто сидить у тіні смерті. Не до тих, у кого все гаразд. Бог не стирає минулого, але відкриває нову дорогу і Сам іде попереду.",q:"Куди, на вашу думку, Бог веде ваші ноги зараз? Який наступний маленький крок?",p:"Освіти нашу дорогу і веди наші кроки до миру."},
+{t:"Мир на варті",r:"Филип'ян 4:7",v:"І мир Божий, що вищий від усякого розуму, хай береже серця ваші та ваші думки у Христі Ісусі!",x:"Павло пише це з вʼязниці. Він не каже: «не хвилюйся, все буде добре». Він каже: принеси все Богові з подякою, і Божий мир стане на варту твого серця й думок.\n\nЗнову військовий образ: мир стоїть на посту. Тривога приходить, але не мусить бути господарем.",q:"Яка тривога зараз найголосніша? Помоліться за неї одне за одного сьогодні.",p:"Постав Свій мир на варті наших сердець і думок."},
+{t:"Не було місця",r:"Луки 2:7",v:"І вона породила свого Первістка Сина, і Його сповила, і до ясел поклала Його, бо в заїзді місця не було їм.",x:"Марія і Йосип далеко від дому, через указ влади, якої вони не обирали. Місця немає. Дитя народжується в яслах.\n\nБог приходить у світ людей, які не вдома. Він не чекає, поки все стане на свої місця. Він приходить і туди, де тісно, чуже і непевно.",q:"Що для вас означає «дім»? Як ви можете бути домом одне для одного?",p:"Будь нашим домом, і навчи нас давати місце Тобі."},
+{t:"Близький до зламаних серцем",r:"Псалом 34:19",v:"Господь близький до зламаних серцем, і рятує прибитих на дусі.",x:"Деякі втрати ламають по-особливому. Ми втрачаємо не тільки людей чи речі, а й майбутнє, яке собі уявляли. А свята іноді стають нагадуванням про те, чого вже немає.\n\nЦей вірш не каже, що Бог близький до тих, хто вже зцілився. Він близький до зламаних. Не потім, а вже зараз. Бог може і зцілювати старе, і будувати нове.",q:"Що допомагає вам говорити про минуле чесно і без страху?",p:"Будь поруч там, де нам ще болить."},
+{t:"Нехай панує мир",r:"Колоссян 3:15",v:"І нехай мир Христовий панує в серцях ваших, до якого покликані ви в одному тілі. І вдячними будьте!",x:"Слово «панує» тут означає «судить», як суддя на змаганнях. Христовий мир має право останнього слова у ваших суперечках і рішеннях.\n\nІ Павло одразу додає: будьте вдячні. Вдячність це найкоротша дорога до миру. Кінець тижня миру.",q:"Назвіть три речі, за які ви вдячні одне одному цього тижня.",p:"Нехай Твій мир має останнє слово між нами."},
+{t:"Радість велика",r:"Луки 2:10-11",v:"Не лякайтесь, бо я ось благовіщу вам радість велику, що буде для всього народу. Бо сьогодні в Давидовім місті народився для вас Спаситель, Який є Христос Господь!",x:"Третя свічка рожева. Її запалюють посеред адвенту, як подих полегшення: Він уже близько.\n\nАнгел говорить пастухам, людям нічної зміни, яких ніхто не помічав. Перше слово: не лякайтесь. Друге: радість.",l:"Свою автобіографію Льюїс назвав «Захоплений радістю». Радістю він називав гостру тугу за чимось, чого жодна річ на землі не дає повністю. Ця туга, писав він, не обманює. Вона показує дорогу: ми створені для більшого.",q:"Коли ти востаннє відчував справжню радість, а не просто задоволення? Що це було?",p:"Дай нам почути «не лякайтесь» і повірити в радість."},
+{t:"Радість як твердиня",r:"Неемії 8:10",v:"…і не сумуйте, бо радість Господня вона ваша твердиня!",x:"Люди плакали, слухаючи Божий Закон, бо бачили, як далеко відійшли. Неемія каже: не сумуйте сьогодні, бо радість Господня ваша твердиня.\n\nРадість тут не настрій, який приходить і йде. Це укриття, фортеця. Місце, куди можна сховатися.",q:"Що для вас «укриття» в Бозі? Де ви ховаєтесь, коли важко, і чи це добре місце?",p:"Будь нашою радістю і нашим укриттям."},
+{t:"Увечері плач, а вранці радість",r:"Псалом 30:6",v:"Бо гнів Його хвилю, а все життя в Його ласці: увечері плач застає, а радість на ранок!",x:"Давид не заперечує плачу. Він тільки каже, що плач не останній.\n\nДля когось Різдво це вечір плачу: памʼять про втрати, про людей, яких уже немає поруч. Плакати можна. Але вечір не триває вічно.",l:"Після смерті дружини Льюїс написав «A Grief Observed», чесний щоденник горя. Він помітив, що горе дуже схоже на страх. І все ж наприкінці він знову бачить Бога: не як відповідь на всі питання, а як Того, хто поруч.",q:"Чи є в тебе спогади про Різдво, які болять? Розкажи про один, якщо хочеш.",p:"Нехай після нашого вечора прийде Твій ранок."},
+{t:"Він радіє тобою",r:"Софонії 3:17",v:"Господь, Бог твій, посеред тебе, Він сильний, Він спасе, Він радітиме радістю над тобою, обновить Він любов Свою, буде тішитися співом над тобою!",x:"Ми звикли думати, що це ми маємо радіти Богові. А тут Бог радіє нами. Співає над нами.\n\nБог дивиться на тебе з радістю, а не з розчаруванням. Не тому, що ти все зробив правильно, а тому, що ти Його.",q:"Що змінюється, коли ти уявляєш, що Бог співає над тобою?",p:"Дякуємо, що Ти радієш нами."},
+{t:"Величає душа моя",r:"Луки 1:46-47",v:"Величає душа моя Господа, і дух мій радіє у Бозі, Спасителі моїм.",x:"Марія молода, вагітна, з незрозумілим майбутнім і ризиком осуду. І вона співає.\n\nЇї пісня не про обставини, а про Бога, який підносить смиренних. Радість Марії народжується не з легкості, а з довіри.",q:"Якби ви писали свою пісню про цей рік, за що ви б прославили Бога?",p:"Нехай наша душа величає Тебе навіть тоді, коли ми не все розуміємо."},
+{t:"Не бійся, ти Мій",r:"Ісаї 43:1",v:"Не бійся, бо Я викупив тебе, кликав тебе на імʼя твоє, ти Мій!",x:"Бог кличе на імʼя. Не номер, не позивний, не статус чи ярлик. Імʼя.\n\nІ далі в цьому розділі Він обіцяє бути поруч у воді й у вогні. Не замість нас, а поруч із нами.",q:"Які «ярлики» ти носиш на собі? Що Бог каже про тебе замість них?",p:"Дякуємо, що знаєш нас на імʼя."},
+{t:"Радості ніхто не відбере",r:"Івана 16:22",v:"Отож, і ви смуток тепер маєте. Але Я знову побачу вас, і радітиме серце ваше, і ніхто вашої радости не відбере від вас!",x:"Війна відбирає багато: здоровʼя, дім, людей, роки. Але Ісус говорить про радість, яку неможливо конфіскувати.\n\nВона залежить не від того, що в нас є, а від того, Хто з нами.",l:"У промові «Тягар слави» Льюїс пише, що наші бажання не надто сильні, а надто слабкі. Ми як дитина в нетрях, яка ліпить пасочки з багна, бо не може уявити відпочинку на морі, який їй пропонують.",q:"На що ви «погоджуєтесь», хоча Бог пропонує більше?",p:"Дай нам радість, яку ніхто не відбере."},
+{t:"Так полюбив",r:"Івана 3:16",v:"Бо так полюбив Бог світ, що дав Сина Свого Однородженого, щоб кожен, хто вірує в Нього, не згинув, але мав життя вічне.",x:"Четверта свічка, свічка любові. Різдво це не ідея, а дія: Бог дав.\n\nВін не надіслав порадника і не залишив інструкцію. Він прийшов Сам.",l:"У книжці «Чудеса» Льюїс порівнює втілення з пірнальником. Той кидається вниз, крізь теплу воду, потім крізь холодну й темну, аж до мулу на дні, і піднімається, тримаючи щось цінне. Бог зійшов на саме дно людського життя, щоб підняти нас.",q:"Де ти відчуваєш, що Бог «пірнув» за тобою на дно?",p:"Дякуємо, що Ти прийшов Сам."},
+{t:"Любов проганяє страх",r:"1 Івана 4:18",v:"Страху немає в любові, але досконала любов проганяє геть страх, бо страх має муку.",x:"Після болючих розчарувань дуже природно боятися: знову довіритись, знову бути вразливим. Страх каже: тримай дистанцію, і тебе не поранять.\n\nАле страх не захищає любов. Він повільно її душить.",l:"У «Чотирьох любовях» Льюїс пише, що любити взагалі означає бути вразливим. Хочеш зберегти серце цілим, не віддавай його нікому, замкни у скриньці. Там воно не розібʼється, зате стане твердим і непроникним.",q:"Чого ти боїшся в наших стосунках? Що допомагає тобі довіряти?",p:"Нехай Твоя любов проганяє страх між нами."},
+{t:"Усе зносить",r:"1 Коринтян 13:7",v:"…усе зносить, вірить у все, сподівається всього, усе терпить!",x:"Цей розділ часто читають на весіллях, і він легко стає красивою цитатою. Але жити ним важко.\n\n1 Коринтян 13 не перелік того, якими ми маємо бути, щоб заслужити любов. Це портрет Христа. Тільки Його любов усе зносить. Наша вчиться в Нього, день за днем.",q:"Яка риса з 1 Коринтян 13 найважча для тебе? А яку ти бачиш в іншому?",p:"Навчи нас любити Твоєю любовʼю, а не тільки своєю."},
+{t:"Великі води не згасять",r:"Пісня над піснями 8:7",v:"Великі води не зможуть кохання згасити, і ріки його не заллють.",x:"Пісня над піснями нагадує: кохання між чоловіком і жінкою теж Божий дар, а не щось другорядне.\n\nСправжня любов не наївна. Вона знає про великі води, про ріки, які можуть затопити. І все одно горить.",q:"Про що ви мрієте разом на наступний рік?",p:"Бережи вогонь нашої любові."},
+{t:"Світло у темряві світить",r:"Івана 1:5",v:"А Світло у темряві світить, і темрява не обгорнула його.",x:"Святвечір. Сьогодні горять усі свічки і центральна, біла, свічка Христа. Чекання закінчується.\n\nДля багатьох Різдво несе не лише радість, а й памʼять. Бог не просить її забути. Він просить подивитися на неї в Його світлі.\n\nТемрява не змогла поглинути Світло. Ні у Віфлеємі, ні на війні, ні в наших найтемніших днях. Цього Різдва Бог знову приходить, і саме до нас.",l:"Наприкінці «Останньої битви» Аслан каже дітям, що семестр закінчився і почалися канікули. Сон минув, настав ранок. Різдво це перший промінь того ранку.",q:"Що ви хочете віддати Богові сьогодні, а що прийняти від Нього? Яким ви хочете, щоб було ваше Різдво?",p:"Прийди, Господи Ісусе. Ласкаво просимо до нашого Різдва."}
+];
+const WK=[{n:"Тиждень надії · свічка пророків",c:"#8a6bb0"},{n:"Тиждень миру · віфлеємська свічка",c:"#8a6bb0"},{n:"Тиждень радості · пастуша свічка",c:"#e08aa8"},{n:"Тиждень любові · ангельська свічка",c:"#8a6bb0"},{n:"Святвечір · свічка Христа",c:"#f3ead8"}];
+const MON=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+const MS=["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"];
+const WD=["неділя","понеділок","вівторок","середа","четвер","пʼятниця","субота"];
+const start=new Date(2026,10,29);
+const dateOf=i=>new Date(2026,10,29+i);
+const weekOf=i=>i>=25?4:Math.floor(i/7);
+const litCount=i=>i>=25?5:Math.floor(i/7)+1;
+const now=new Date();const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let todayI=Math.round((t0-start)/864e5);todayI=Math.max(0,Math.min(25,todayI));
+let cur=todayI;
+try{const s=localStorage.getItem("adv-sel");if(s!==null&&+s>=0&&+s<26)cur=+s}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* вінок */
+const g=[];for(let k=0;k<46;k++){const a=k/46*Math.PI*2;const x=200+Math.cos(a)*150,y=190+Math.sin(a)*30;g.push(`<use href="#leaf" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.3+90+(k%3)*25).toFixed(0)})"/>`)}
+for(let k=0;k<14;k++){const a=k/14*Math.PI*2+.2;g.push(`<circle cx="${(200+Math.cos(a)*150).toFixed(1)}" cy="${(192+Math.sin(a)*30).toFixed(1)}" r="5" fill="#c2414f"/><circle cx="${(198.5+Math.cos(a)*150).toFixed(1)}" cy="${(190.5+Math.sin(a)*30).toFixed(1)}" r="1.6" fill="#ffd0d6"/>`)}
+$("greens").innerHTML=g.join("");
+const C=[{x:110,y:168,h:72,f:"cv",o:0},{x:150,y:158,h:72,f:"cv",o:1},{x:250,y:158,h:72,f:"cr",o:2},{x:290,y:168,h:72,f:"cv",o:3}];
+const cand=[...C.slice(0,2),{x:200,y:186,h:96,f:"cw",o:4},...C.slice(2)];
+function candleSvg(c){const top=c.y-c.h;return `<g id="c${c.o}"><ellipse cx="${c.x}" cy="${top-14}" rx="34" ry="38" fill="url(#gl)" class="glow"/><rect x="${c.x-11}" y="${top}" width="22" height="${c.h}" rx="3" fill="url(#${c.f})"/><ellipse cx="${c.x}" cy="${top}" rx="11" ry="3" fill="#000" opacity=".18"/><line x1="${c.x}" y1="${top}" x2="${c.x}" y2="${top-6}" stroke="#2a1d10" stroke-width="1.6"/><path class="fl" d="M${c.x} ${top-30} C ${c.x+8} ${top-16}, ${c.x+6} ${top-5}, ${c.x} ${top-4} C ${c.x-6} ${top-5}, ${c.x-8} ${top-16}, ${c.x} ${top-30} Z" fill="url(#flg)"/></g>`}
+$("candles").innerHTML=[...cand].sort((a,b)=>a.y-b.y).map(candleSvg).join("");
+function lightUp(i){const n=litCount(i);for(let o=0;o<5;o++){const el=$("c"+o);if(!el)continue;const on=o===4?n===5:o<n;el.classList.toggle("on",on);el.querySelector(".fl").style.animationDelay=(o*.37)+"s"}}
+
+/* сніг */
+const cv=$("snow"),cx=cv.getContext("2d");let fl=[],W=0,H=0;
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rs(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;fl=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,s:Math.random()*.5+.25,w:Math.random()*6}))}
+const sro=new ResizeObserver(rs);sro.observe(cv);
+function snow(){cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.75)";for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!rm)requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+
+/* коментарі giscus */
+const GISCUS={repo:"aleksandrkilusik-blip/advent",repoId:"R_kgDOWLTUQA",category:"Announcements",categoryId:"DIC_kwDOWLTUQM4DM9S4"};
+let gTerm=null;
+function loadComments(){const term="den-"+(cur+1);if(term===gTerm)return;gTerm=term;
+const f=document.querySelector("iframe.giscus-frame");
+if(f){f.contentWindow.postMessage({giscus:{setConfig:{term}}},"https://giscus.app");return}
+const box=$("cm");box.innerHTML='<div class="giscus"></div>';
+const sc=document.createElement("script");sc.src="https://giscus.app/client.js";sc.async=true;sc.crossOrigin="anonymous";
+const at={"data-repo":GISCUS.repo,"data-repo-id":GISCUS.repoId,"data-category":GISCUS.category,"data-category-id":GISCUS.categoryId,"data-mapping":"specific","data-term":term,"data-strict":"1","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-theme":"dark_dimmed","data-lang":"uk","data-loading":"lazy"};
+for(const k in at)sc.setAttribute(k,at[k]);box.appendChild(sc)}
+function renderStrip(){$("days").innerHTML=D.map((d,i)=>{const dt=dateOf(i);const w=weekOf(i);const cls=["day",i===cur?"sel":"",i===todayI?"today":"",i>todayI?"fut":""].join(" ");const n=0;return `<button class="${cls}" data-i="${i}" aria-label="${dt.getDate()} ${MON[dt.getMonth()]}: ${esc(d.t)}" aria-current="${i===cur?"date":"false"}"><i style="background:${WK[w].c}"></i><b>${dt.getDate()}</b><small>${MS[dt.getMonth()]}</small>${n?`<span class="n">${"✦".repeat(Math.min(n,2))}</span>`:""}</button>`}).join("")}
+function renderDay(){const d=D[cur],dt=dateOf(cur),w=weekOf(cur);
+$("meta").innerHTML=`<span class="dot" style="background:${WK[w].c}"></span>День ${cur+1} · ${WD[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}`;
+$("title").textContent=d.t;$("vtext").textContent="«"+d.v+"»";$("vref").textContent=d.r+", пер. Огієнка";
+$("txt").innerHTML=d.x.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("");
+$("lewisbox").hidden=!d.l;$("lewis").textContent=d.l||"";$("q").textContent=d.q;$("pray").textContent=d.p;
+$("futnote").hidden=cur<=todayI;$("wkname").textContent=WK[w].n;
+$("prev").disabled=cur===0;$("next").disabled=cur===25;
+lightUp(cur);loadComments();
+try{localStorage.setItem("adv-sel",cur)}catch(e){}}
+function go(i,scroll){cur=Math.max(0,Math.min(25,i));renderStrip();renderDay();const b=document.querySelector(`.day[data-i="${cur}"]`);if(b)b.scrollIntoView({inline:"center",block:"nearest",behavior:rm?"auto":"smooth"});if(scroll)$("dayview").scrollIntoView({behavior:rm?"auto":"smooth"})}
+$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(b)go(+b.dataset.i,false)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("tdy").onclick=()=>go(todayI);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+go(cur,false);
+}
+</script>
+</body>
+</html>
